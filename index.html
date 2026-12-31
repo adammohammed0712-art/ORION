@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="ORION - مساعدك الذكي"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png"><title>ORION</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6fb;--panel:#fff;--text:#172033;--muted:#758096;--line:#e6eaf1;--accent:#5865e8;--accent2:#4652d4;--soft:#eef0ff;--user:#5865e8;--assistant:#fff;--shadow:0 12px 35px #18264a12}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1320;--panel:#151e2e;--text:#edf2ff;--muted:#9aa8bf;--line:#29354a;--accent:#8790ff;--accent2:#707af0;--soft:#242b4c;--user:#5865d8;--assistant:#192437;--shadow:0 12px 35px #0005}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100dvh}.app{max-width:920px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding:0 16px}.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 2px;background:var(--bg);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;min-width:0}.avatar{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#7884ff,#4652d4);display:grid;place-items:center;color:#fff;font-size:21px;font-weight:800;overflow:hidden;flex:none}.avatar img{width:100%;height:100%;object-fit:cover}.brand-name{font-weight:800;font-size:17px}.status{font-size:12px;color:var(--muted);margin-top:2px}.actions{display:flex;gap:7px}.icon-btn,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:9px 11px;cursor:pointer;font:inherit}.icon-btn{width:40px;height:40px;display:grid;place-items:center;font-size:17px}.icon-btn:hover,.btn:hover{border-color:var(--accent)}.chat{flex:1;padding:20px 0 120px}.welcome{text-align:center;padding:44px 15px 25px}.welcome-mark{width:104px;height:104px;border-radius:28px;margin:0 auto 15px;overflow:hidden;background:linear-gradient(135deg,#7884ff,#4652d4);display:grid;place-items:center;color:white;font-size:31px;box-shadow:0 10px 24px #5865e844}.welcome h1{font-size:24px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0;font-size:14px}.suggestions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:20px}.suggestion{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:20px;padding:9px 13px;font:inherit;font-size:13px;cursor:pointer}.messages{display:flex;flex-direction:column;gap:12px}.message{max-width:min(82%,680px);padding:12px 15px;border-radius:17px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:var(--shadow)}.message.user{align-self:flex-start;background:var(--user);color:white;border-bottom-right-radius:5px}.message.ai{align-self:flex-end;background:var(--assistant);border:1px solid var(--line);border-bottom-left-radius:5px}.message-meta{font-size:10px;opacity:.65;margin-bottom:3px}.composer-wrap{position:fixed;bottom:0;left:0;right:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 18%);z-index:6}.composer{max-width:888px;margin:auto;display:flex;align-items:flex-end;gap:9px;padding:9px;background:var(--panel);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.composer textarea{flex:1;resize:none;max-height:130px;min-height:42px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:9px 7px;line-height:1.5}.send{height:42px;min-width:48px;border:0;border-radius:13px;background:var(--accent);color:white;font-size:19px;cursor:pointer}.send:disabled{opacity:.45;cursor:not-allowed}.hint{text-align:center;color:var(--muted);font-size:11px;margin:7px auto 0}.modal-bg{display:none;position:fixed;inset:0;background:#0009;z-index:20;align-items:center;justify-content:center;padding:16px}.modal-bg.open{display:flex}.modal{width:100%;max-width:420px;max-height:90dvh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}.modal h2{margin:0 0 18px;font-size:19px}.field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:7px}.field input[type=text],.field input[type=file]{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);font:inherit}.preview{width:58px;height:58px;border-radius:17px;object-fit:cover;background:var(--soft);display:block;margin:10px 0}.modal-actions{display:flex;gap:8px;justify-content:flex-start;margin-top:20px}.primary{background:var(--accent);color:white;border-color:var(--accent)}.danger{color:#e05252}.toast{position:fixed;top:75px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 14px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:30}.toast.show{opacity:1}@media(max-width:520px){.app{padding:0 12px}.top{padding:11px 0}.brand-name{font-size:15px}.actions{gap:5px}.icon-btn{width:37px;height:37px}.message{max-width:90%}.welcome{padding-top:35px}.composer-wrap{padding-left:10px;padding-right:10px}}
+.access-lock{position:fixed;inset:0;z-index:1000;background:var(--bg);display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
+.access-lock.show{display:flex}.access-card{width:min(100%,420px);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px 22px;box-shadow:var(--shadow)}
+.access-card .lock-icon{font-size:42px;margin-bottom:12px}.access-card h2{margin:0 0 10px}.access-card p{color:var(--muted);line-height:1.8;margin:0}</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="avatar" id="brandAvatar"><img src="./images/orion-logo.png" alt="شعار ORION"></div><div><div class="brand-name" id="brandName">ORION</div><div class="status">مساعدك الشخصي</div></div></div><div class="actions"><button class="icon-btn" id="themeBtn" title="تغيير المظهر" aria-label="تغيير المظهر">☾</button><button class="icon-btn" id="settingsBtn" title="الإعدادات" aria-label="الإعدادات">⚙</button><button class="icon-btn danger" id="clearBtn" title="مسح المحادثة" aria-label="مسح المحادثة">⌫</button></div></header>
+<main class="chat"><section class="welcome" id="welcome"><div class="welcome-mark"><img src="./images/orion-logo.png" alt="شعار ORION" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"></div><h1>أهلاً بك في ORION</h1><p>اكتب سؤالك أو اختر أحد الاقتراحات للبدء.</p><div class="suggestions"><button class="suggestion" data-prompt="احسب 125 * 8">🧮 احسب عملية</button><button class="suggestion" data-prompt="خطة للمذاكرة وتنظيم الوقت">📚 خطة مذاكرة</button><button class="suggestion" data-prompt="لخص: الذكاء الاصطناعي مجال يهتم ببناء أنظمة تستطيع تنفيذ مهام تتطلب عادةً ذكاءً بشرياً مثل التعلم والتحليل.">✍️ جرّب التلخيص</button></div></section><section class="messages" id="messages" aria-live="polite"></section></main>
+</div>
+<div class="composer-wrap"><form class="composer" id="composer"><textarea id="messageInput" rows="1" placeholder="اكتب رسالتك هنا..." aria-label="اكتب رسالتك"></textarea><button class="send" id="sendBtn" type="submit" aria-label="إرسال">➤</button></form><div class="hint" id="accessHint">ORION — مساعدك الذكي</div></div>
+<div class="modal-bg" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><h2 id="modalTitle">تخصيص ORION</h2><div class="field"><label for="nameInput">اسم المساعد</label><input id="nameInput" type="text" maxlength="30" placeholder="ORION"></div><div class="field"><label for="imageInput">الصورة الشخصية</label><input id="imageInput" type="file" accept="image/*"><img class="preview" id="imagePreview" alt="معاينة الصورة" hidden></div><div class="field"><label><input type="checkbox" id="saveHistory" checked> حفظ المحادثة على هذا الجهاز</label></div><div class="modal-actions"><button class="btn" id="cancelSettings" type="button">إلغاء</button><button class="btn primary" id="saveSettings" type="button">حفظ التغييرات</button></div></div></div><div class="toast" id="toast"></div><section class="access-lock" id="accessLock" aria-live="polite"><div class="access-card"><div class="lock-icon">🔒</div><h2>انتهت مدة الاستخدام عبر المتصفح</h2><p>استخدمت مدة الخمس ساعات المخصصة للمتصفح. لتواصل استخدام ORION بدون حد زمني، ثبّت التطبيق على هاتفك وافتحه من أيقونته.</p></div></section>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const KEYS={settings:'noorPro.settings.v17',messages:'noorPro.messages.v17'};
+try{
+  if(!localStorage.getItem(KEYS.settings)&&localStorage.getItem('noorPro.settings.v16'))
+    localStorage.setItem(KEYS.settings,localStorage.getItem('noorPro.settings.v16'));
+  if(!localStorage.getItem(KEYS.messages)&&localStorage.getItem('noorPro.messages.v16'))
+    localStorage.setItem(KEYS.messages,localStorage.getItem('noorPro.messages.v16'));
+}catch(e){}
+// يتيح المتصفح خمس ساعات من أول زيارة. يعتمد الحساب على الوقت الفعلي
+// لذلك يستمر احتساب المدة حتى عند إغلاق Chrome. وضع التطبيق المثبّت غير محدود.
+const ACCESS_KEY='noorPro.browserFirstUse.v1';
+const ACCESS_LIMIT=5*60*60*1000;
+const isInstalledApp=window.matchMedia('(display-mode: standalone)').matches ||
+  window.matchMedia('(display-mode: fullscreen)').matches ||
+  window.navigator.standalone===true;
+let accessTicker=null;
+function checkBrowserAccess(){
+  if(isInstalledApp) return true;
+  let started=Number(localStorage.getItem(ACCESS_KEY));
+  if(!Number.isFinite(started)||started<=0){
+    started=Date.now();
+    localStorage.setItem(ACCESS_KEY,String(started));
+  }
+  const remaining=ACCESS_LIMIT-(Date.now()-started);
+  if(remaining<=0){
+    $('accessLock').classList.add('show');
+    $('composer').querySelectorAll('textarea,button').forEach(el=>el.disabled=true);
+    return false;
+  }
+  const hours=Math.floor(remaining/3600000);
+  const minutes=Math.floor((remaining%3600000)/60000);
+  const seconds=Math.floor((remaining%60000)/1000);
+  $('accessHint').textContent='استخدام المتصفح متاح لمدة '+hours+':'+String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0')+' أخرى';
+  return true;
+}
+
+let settings={name:'ORION',image:'',theme:'light',saveHistory:true};
+let messages=[];let draftImage='';
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2200)}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEYS.settings)||'{}');settings={...settings,...s};}catch(e){}try{if(settings.saveHistory)messages=JSON.parse(localStorage.getItem(KEYS.messages)||'[]');}catch(e){messages=[]}applySettings();render()}
+function persist(){try{localStorage.setItem(KEYS.settings,JSON.stringify(settings));if(settings.saveHistory)localStorage.setItem(KEYS.messages,JSON.stringify(messages));else localStorage.removeItem(KEYS.messages)}catch(e){toast('مساحة التخزين غير كافية لحفظ البيانات.')}}
+function applySettings(){$('brandName').textContent=settings.name;$('brandAvatar').innerHTML=settings.image?'<img alt="" src="'+settings.image+'">':escapeHtml(settings.name.trim().charAt(0)||'ن');document.title=settings.name;document.documentElement.dataset.theme=settings.theme;$('themeBtn').textContent=settings.theme==='dark'?'☀':'☾'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){const root=$('messages');root.replaceChildren();$('welcome').hidden=messages.length>0;messages.forEach(m=>addMessageNode(m.text,m.role,m.time,false));}
+function addMessageNode(text,role,time,save=true){const root=$('messages'),wrap=document.createElement('article');wrap.className='message '+(role==='user'?'user':'ai');const meta=document.createElement('div');meta.className='message-meta';meta.textContent=(role==='user'?'أنت':settings.name)+' · '+new Date(time||Date.now()).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});const body=document.createElement('div');body.textContent=String(text);wrap.append(meta,body);root.append(wrap);$('welcome').hidden=true;if(save){messages.push({text:String(text),role,time:time||Date.now()});persist()}window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
+function addMessage(text,role){addMessageNode(text,role,Date.now(),true)}
+// A small arithmetic parser: accepts only numbers and basic arithmetic operators; never evaluates JavaScript.
+function calculate(expression){const s=expression.replace(/\s+/g,'');if(!s||!/^[0-9.+*/()\-]+$/.test(s))return null;let i=0;function expr(){let v=term();while(s[i]==='+'||s[i]==='-'){const op=s[i++],n=term();v=op==='+'?v+n:v-n}return v}function term(){let v=factor();while(s[i]==='*'||s[i]==='/'){const op=s[i++],n=factor();if(op==='/'&&n===0)throw Error('zero');v=op==='*'?v*n:v/n}return v}function factor(){if(s[i]==='+'){i++;return factor()}if(s[i]==='-'){i++;return-factor()}if(s[i]==='('){i++;const v=expr();if(s[i++]!==')')throw Error('paren');return v}const start=i;while(/[0-9.]/.test(s[i]||'')&&i<s.length)i++;if(start===i||!/^\d+(\.\d+)?$/.test(s.slice(start,i)))throw Error('number');return Number(s.slice(start,i))}try{const result=expr();if(i!==s.length||!Number.isFinite(result))return null;return Number(result.toFixed(8)).toString()}catch(e){return null}}
+function makeReply(message){const t=message.trim();let m=t.match(/^احسب\s*[:：]?\s*(.+)$/s);if(m){const result=calculate(m[1]);return result===null?'لم أستطع فهم العملية الحسابية. استخدم الأرقام والعمليات + - * / والأقواس.':'النتيجة هي: '+result}
+m=t.match(/^لخص\s*[:：]?\s*(.*)$/s);if(m){const body=m[1].trim();if(!body)return 'اكتب النص الذي تريد تلخيصه بعد كلمة «لخص». ';const sentences=body.split(/[.!؟\n]+/).map(x=>x.trim()).filter(Boolean);return 'ملخص النص:\n• '+sentences.slice(0,3).join('\n• ')}
+m=t.match(/^خطة\s*[:：]?\s*(.*)$/s);if(m){const goal=m[1].trim()||'هدفك';return 'خطة مبدئية لـ '+goal+':\n1. حدد هدفاً واضحاً وخطوة صغيرة للبدء.\n2. قسّم المهمة إلى أجزاء قصيرة.\n3. خصص وقتاً مناسباً لكل جزء وخذ فواصل.\n4. راجع ما أنجزته وعدّل خطتك.'}
+if(/^(مرحبا|مرحباً|اهلا|أهلا|السلام عليكم)/.test(t))return 'أهلاً بك! كيف أقدر أساعدك؟';
+return 'وصلت رسالتك: «'+t+'»\n\nأنا حالياً نسخة محلية تجريبية؛ أستطيع تنفيذ أوامر الحساب والتلخيص البسيط واقتراح الخطط، لكن لا أملك اتصالاً بخدمة ذكاء اصطناعي للإجابة عن الأسئلة العامة.'}
+function send(text){if(!checkBrowserAccess())return;const value=(text??$('messageInput').value).trim();if(!value)return;addMessage(value,'user');$('messageInput').value='';resizeInput();setTimeout(()=>addMessage(makeReply(value),'ai'),180)}
+function resizeInput(){const el=$('messageInput');el.style.height='auto';el.style.height=Math.min(el.scrollHeight,130)+'px';$('sendBtn').disabled=!el.value.trim()}
+$('composer').addEventListener('submit',e=>{e.preventDefault();send()});$('messageInput').addEventListener('input',resizeInput);$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.prompt)));
+$('themeBtn').addEventListener('click',()=>{settings.theme=settings.theme==='dark'?'light':'dark';applySettings();persist()});
+$('clearBtn').addEventListener('click',()=>{if(!messages.length){toast('المحادثة فارغة بالفعل');return}if(confirm('هل تريد مسح جميع الرسائل؟')){messages=[];persist();render();toast('تم مسح المحادثة')}});
+function openSettings(){$('nameInput').value=settings.name;$('saveHistory').checked=settings.saveHistory;draftImage=settings.image;$('imagePreview').hidden=!draftImage;if(draftImage)$('imagePreview').src=draftImage;$('imageInput').value='';$('settingsModal').classList.add('open')}
+function closeSettings(){$('settingsModal').classList.remove('open')}
+$('settingsBtn').addEventListener('click',openSettings);$('cancelSettings').addEventListener('click',closeSettings);$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))closeSettings()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSettings()});
+$('imageInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('اختر ملف صورة صالحاً');return}if(file.size>2*1024*1024){toast('حجم الصورة يجب ألا يتجاوز 2 ميجابايت');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{draftImage=reader.result;$('imagePreview').src=draftImage;$('imagePreview').hidden=false};reader.onerror=()=>toast('تعذر قراءة الصورة');reader.readAsDataURL(file)});
+$('saveSettings').addEventListener('click',()=>{settings.name=$('nameInput').value.trim()||'ORION';settings.image=draftImage;const wasSaving=settings.saveHistory;settings.saveHistory=$('saveHistory').checked;if(!settings.saveHistory){localStorage.removeItem(KEYS.messages)}else if(!wasSaving){persist()}applySettings();persist();render();closeSettings();toast('تم حفظ الإعدادات')});
+load();resizeInput();
+checkBrowserAccess();
+if(!isInstalledApp) accessTicker=setInterval(checkBrowserAccess,1000);
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+})();
+</script>
+</body></html>
